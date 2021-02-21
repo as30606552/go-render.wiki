@@ -1,4 +1,4 @@
-The Tokenizer operates using a finite state machine. 
+The Scanner operates using a finite state machine. 
 The end of the token is determined by reaching the end of the file or reaching the initial state. 
 
 The finite state machine table looks like this:
@@ -16,6 +16,6 @@ The finite state machine table looks like this:
 |`_`, `a-z`, `A-Z`|**7**|*9*|*1*|*0*|*0*|*0*|*10*|*10*|*10*|*10*|*9*|*10*|
 |other|**8**|*10*|*1*|*0*|*0*|*0*|*10*|*10*|*10*|*10*|*10*|*10*|
 
-After getting the next character, the Tokenizer finds the next state in the table using that character and its current state.
-Having reached the end of the token, the Tokenizer can uniquely determine the type of the read token based on its last state.
+After getting the next character, the Scanner finds the next state in the table using that character and its current state.
+Having reached the end of the token, the Scanner can uniquely determine the type of the read token based on its last state.
 This allows you to split a sequence of characters into tokens in one pass.
